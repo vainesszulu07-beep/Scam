@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about ZambianAdvertisements SDK integration, publisher privacy, advertising policies and security.">
+  <title>Integration, Privacy & Security | ZambianAdvertisements</title>
+
+  <style>
+    :root {
+      --green: #087a45;
+      --dark-green: #075c36;
+      --gold: #e5b83f;
+      --background: #f5f8f6;
+      --text: #26352d;
+      --muted: #66756c;
+      --white: #ffffff;
+      --border: #e2eae5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    header {
+      position: relative;
+      background: linear-gradient(135deg, var(--dark-green), var(--green));
+      color: white;
+      padding: 65px 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--gold);
+    }
+
+    header h1 {
+      font-size: clamp(27px, 5vw, 40px);
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 720px;
+      margin: auto;
+      color: #e5f3e9;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+
+    .intro,
+    .section {
+      background: white;
+      padding: 27px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 12px rgba(0,0,0,0.035);
+    }
+
+    .section h2,
+    .intro h2 {
+      color: var(--green);
+      font-size: 21px;
+      margin-bottom: 13px;
+    }
+
+    .section h3 {
+      font-size: 16px;
+      margin: 19px 0 7px;
+      color: var(--dark-green);
+    }
+
+    .section p,
+    .intro p {
+      margin-bottom: 12px;
+    }
+
+    ul {
+      padding-left: 22px;
+      margin: 12px 0;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight {
+      background: #f0f8f3;
+      border-left: 4px solid var(--green);
+      padding: 16px;
+      border-radius: 5px;
+      margin: 16px 0;
+    }
+
+    .notice {
+      background: #fff9e9;
+      border-left: 4px solid var(--gold);
+      padding: 16px;
+      border-radius: 5px;
+      margin: 16px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e6f4eb;
+      color: var(--dark-green);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px 15px;
+      background: #063e27;
+      color: white;
+      margin-top: 40px;
+    }
+
+    footer p {
+      font-size: 13px;
+      color: #d4e7dc;
+    }
+
+    /* Three-line menu button */
+
+    .menu-button {
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      width: 43px;
+      height: 43px;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 8px;
+      background: rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .menu-button span {
+      display: block;
+      width: 21px;
+      height: 2px;
+      background: #ffffff;
+      border-radius: 5px;
+      transition: 0.25s;
+    }
+
+    .menu-button:hover {
+      background: rgba(255,255,255,0.17);
+    }
+
+    /* Sliding navigation overlay */
+
+    .menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 1998;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s, visibility 0.3s;
+    }
+
+    .menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    /* Sliding navigation menu */
+
+    .side-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(310px, 85%);
+      height: 100vh;
+      height: 100dvh;
+      background: #123b2e;
+      z-index: 1999;
+      padding: 25px 20px;
+      transform: translateX(-105%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+
+    .side-menu.active {
+      transform: translateX(0);
+    }
+
+    .menu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.17);
+    }
+
+    .menu-brand {
+      color: #e2bd6b;
+      font-weight: bold;
+      font-size: 14px;
+      letter-spacing: 1px;
+    }
+
+    .close-menu {
+      width: 34px;
+      height: 34px;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: white;
+      border-radius: 7px;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .menu-label {
+      color: #a9c2b4;
+      font-size: 11px;
+      letter-spacing: 1px;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin: 18px 0 10px;
+    }
+
+    .menu-links {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .menu-links a {
+      color: #edf5ef;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 13px 12px;
+      border-radius: 7px;
+      transition: background 0.2s;
+    }
+
+    .menu-links a:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    .menu-links a.current {
+      background: rgba(212,173,85,0.16);
+      color: #e9c879;
+      border-left: 3px solid #d4ad55;
+    }
+
+    .menu-footer {
+      margin-top: 30px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,0.17);
+      color: #a9c2b4;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 48px 18px;
+      }
+
+      .section,
+      .intro {
+        padding: 20px;
+      }
+
+      .section h2,
+      .intro h2 {
+        font-size: 19px;
+      }
+
+      .menu-button {
+        top: 18px;
+        right: 17px;
+      }
+
+      header h1 {
+        padding: 0 35px;
+      }
+
+      header p {
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Sliding menu overlay -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Navigation menu -->
+<nav class="side-menu" id="sideMenu">
+
+  <div class="menu-header">
+    <div class="menu-brand">ZambianAdvertisements</div>
+
+    <button
+      class="close-menu"
+      id="closeMenu"
+      type="button"
+      aria-label="Close navigation menu"
+    >
+      &times;
+    </button>
+  </div>
+
+  <div class="menu-label">Integration Guide</div>
+
+  <div class="menu-links">
+
+    <a href="get-token.html">
+      How to get a token
+    </a>
+
+    <a href="get-ad.html">
+      How to render ads from frontend
+    </a>
+
+    <a href="payments.html">
+      Payments
+    </a>
+
+    <a href="security.html" class="current">
+      Security
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </div>
+
+  <div class="menu-footer">
+    Technical documentation<br>
+    ZambianAdvertisements
+  </div>
+
+</nav>
+
+
+<header>
+
+  <!-- Menu button -->
+  <button
+    class="menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="Open navigation menu"
+    aria-expanded="false"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <h1>Integration, Privacy & Security</h1>
+
+  <p>
+    Important information for publishers using ZambianAdvertisements.
+    Learn how our SDK works, how we handle information, and how
+    we protect our advertising network.
+  </p>
+
+</header>
+
+<main class="container">
+
+  <div class="intro">
+    <h2>Our Commitment to Publishers</h2>
+    <p>
+      We want publishers to integrate our advertising services
+      without giving up control of their websites or exposing
+      their private systems.
+    </p>
+    <p>
+      Our SDK operates from your website's frontend, while
+      advertising verification, security checks and important
+      operations are handled by our own backend.
+    </p>
+  </div>
+
+  <!-- SDK INTEGRATION -->
+
+  <section class="section">
+    <span class="tag">SDK INTEGRATION</span>
+    <h2>1. Do we need access to your servers?</h2>
+
+    <p>
+      <strong>No.</strong> You do not need to provide us with
+      access to your servers, hosting account, database,
+      backend code or server credentials.
+    </p>
+
+    <p>
+      Publishers only need to integrate our third-party SDK
+      script into their website's frontend.
+    </p>
+
+    <div class="highlight">
+      <strong>How does the integration work?</strong>
+      <p>
+        Your website's frontend is involved when requesting
+        the token ID required to display advertisements.
+        The SDK uses this token as part of the advertising
+        display process.
+      </p>
+    </div>
+
+    <p>
+      Our backend handles the verification process. You remain
+      in control of your website and its private infrastructure.
+      We do not require you to expose your backend or give us
+      administrative access to your systems.
+    </p>
+  </section>
+
+  <!-- DATA PRIVACY -->
+
+  <section class="section">
+    <span class="tag">DATA PRIVACY</span>
+    <h2>2. What information do we collect?</h2>
+
+    <p>
+      We collect only the information required for our
+      advertising verification and security processes.
+    </p>
+
+    <p>Our verification process uses:</p>
+
+    <ul>
+      <li>
+        <strong>IP address:</strong>
+        Used for request verification, traffic monitoring
+        and preventing repeated or excessive requests.
+      </li>
+
+      <li>
+        <strong>Browser visibility information:</strong>
+        Used as a signal to help verify whether an advertisement
+        was visible in the browser.
+      </li>
+    </ul>
+
+    <h3>What happens to this information?</h3>
+
+    <p>
+      Information obtained during a verification request is
+      available only to the party or process handling that
+      request while verification is taking place.
+    </p>
+
+    <p>
+      Once verification is complete, the temporary verification
+      information is erased. Publishers cannot access or retain
+      this temporary information through our SDK.
+    </p>
+
+    <div class="highlight">
+      <strong>We do not access saved user memory or unrelated
+      browser information.</strong>
+      <p>
+        When our SDK loads, it does not retrieve saved memory,
+        personal browsing information or unrelated information
+        from your website visitors.
+      </p>
+    </div>
+
+    <h3>Why do we retain certain IP addresses?</h3>
+
+    <p>
+      Although temporary verification information is erased,
+      an IP address may be registered in a separate secured
+      database for duplicate-request prevention.
+    </p>
+
+    <p>
+      This helps prevent the same IP address from repeatedly
+      making requests or spamming our advertising system.
+    </p>
+
+    <p>
+      This database is restricted. It does not permit ordinary
+      website requests or frontend code to insert or read
+      its records.
+    </p>
+
+    <h3>Do we share the collected information?</h3>
+
+    <p>
+      No. We do not share this verification information with
+      publishers or other third parties. Our own backend
+      verification system handles the information required
+      to operate the advertising network.
+    </p>
+
+    <p>
+      We do not use the SDK to collect sensitive information
+      about your website visitors.
+    </p>
+  </section>
+
+  <!-- ADVERTISING POLICIES -->
+
+  <section class="section">
+    <span class="tag">ADVERTISING CONTENT</span>
+    <h2>3. What type of advertisements are allowed?</h2>
+
+    <p>
+      We have policies that guide the type of advertisements
+      and links permitted on our advertising network.
+      Every advertisement is reviewed before publication.
+    </p>
+
+    <p>We do not allow advertisements containing:</p>
+
+    <ul>
+      <li>Nudity or sexually explicit activity.</li>
+      <li>Violence or harmful material.</li>
+      <li>Political content.</li>
+      <li>Cultural or social content that promotes conflict.</li>
+      <li>Racism or discriminatory material.</li>
+      <li>Other unethical or inappropriate content.</li>
+    </ul>
+
+    <div class="highlight">
+      <strong>Advertisements are not automatically allowed
+      onto our network.</strong>
+      <p>
+        They are reviewed before publication to help ensure
+        that they comply with our advertising policies.
+      </p>
+    </div>
+
+    <h3>What happens if an advertisement violates our policies?</h3>
+
+    <p>
+      We can block or remove an advertisement directly
+      from our database if it does not meet our requirements.
+    </p>
+
+    <p>
+      We may also take action when an advertisement receives
+      a significant number of complaints.
+    </p>
+
+    <h3>Can advertisements be restricted to educational content only?</h3>
+
+    <p>
+      Unfortunately, we currently cannot restrict the entire
+      advertising network to educational advertisements only.
+    </p>
+
+    <p>
+      However, all advertisements must comply with our
+      content policies and pass our review process.
+    </p>
+
+    <h3>Can publishers report inappropriate advertisements?</h3>
+
+    <p>
+      Yes. Publishers can report advertisements they believe
+      violate our policies or are inappropriate for their
+      websites. Reports can be reviewed and appropriate
+      action taken.
+    </p>
+  </section>
+
+  <!-- FRAUD PREVENTION -->
+
+  <section class="section">
+    <span class="tag">SECURITY & FRAUD PREVENTION</span>
+    <h2>4. How do we prevent fake clicks, views and bot activity?</h2>
+
+    <p>
+      Our backend includes verification and traffic-monitoring
+      features designed to identify suspicious activity and
+      reduce attempts to manipulate advertising statistics.
+    </p>
+
+    <h3>IP-based request limits</h3>
+
+    <p>
+      We apply limits to requests from individual IP addresses.
+      This helps prevent excessive requests and repeated
+      automated activity from the same source.
+    </p>
+
+    <h3>Duplicate IP prevention</h3>
+
+    <p>
+      We maintain a secured IP registration system to help
+      prevent repeated requests from the same IP address
+      from being used to manipulate advertising activity.
+    </p>
+
+    <p>
+      Access to this registration system is restricted.
+      Ordinary frontend requests cannot read or insert
+      records into its protected database.
+    </p>
+
+    <h3>Daily request limits</h3>
+
+    <p>
+      Our system also applies daily request limits to help
+      control excessive advertising activity and prevent
+      automated request flooding.
+    </p>
+
+    <h3>Video playback verification</h3>
+
+    <p>
+      We use request timing to help verify whether an
+      advertisement video actually played.
+    </p>
+
+    <p>
+      For example, our backend compares the time an
+      advertisement was requested with the time its
+      completion request arrived.
+    </p>
+
+    <p>
+      If a completion request arrives too quickly to
+      reasonably represent the advertisement's playback
+      duration, it can be identified as suspicious.
+    </p>
+
+    <h3>Protected backend operations</h3>
+
+    <p>
+      Important operations are handled through specific
+      backend functions, each with its own defined task.
+    </p>
+
+    <p>
+      This design helps prevent users from directly
+      overwriting or changing trusted verification,
+      payment and advertising operations through
+      frontend requests.
+    </p>
+
+    <div class="highlight">
+      <strong>Advertising activity must pass backend verification.</strong>
+      <p>
+        Clicks and views are not automatically accepted
+        simply because a browser sends a request.
+        Our backend performs the necessary checks before
+        advertising activity qualifies for earnings.
+      </p>
+    </div>
+
+    <h3>Protection of publisher payments</h3>
+
+    <p>
+      Access to frontend information does not automatically
+      give someone permission to withdraw publisher funds
+      or receive payment for unverified advertising activity.
+    </p>
+
+    <p>
+      Publisher payments and withdrawals are subject to
+      backend verification and authorisation.
+    </p>
+
+    <p>
+      Payments are made using the payment number provided
+      and authorised by the company or publisher responsible
+      for the account. Payments are not authorised merely
+      because another person has access to frontend
+      information.
+    </p>
+
+    <div class="notice">
+      <strong>Important security note:</strong>
+      <p>
+        These measures are designed to reduce fraudulent
+        activity and protect publishers. No online system
+        can guarantee that every possible attack or
+        fraudulent attempt will be prevented.
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL COMMITMENT -->
+
+  <section class="section">
+    <h2>Our Approach to Publisher Protection</h2>
+
+    <p>
+      ZambianAdvertisements is designed to make advertising
+      integration straightforward while keeping important
+      verification and security operations on our own backend.
+    </p>
+
+    <ul>
+      <li>
+        You install our SDK, but you do not give us access
+        to your servers or databases.
+      </li>
+
+      <li>
+        We collect limited information for advertising
+        verification and security.
+      </li>
+
+      <li>
+        Temporary verification information is erased
+        after verification.
+      </li>
+
+      <li>
+        Advertisements are reviewed and can be blocked
+        if they violate our policies.
+      </li>
+
+      <li>
+        Publishers can report advertisements they consider
+        inappropriate.
+      </li>
+
+      <li>
+        Advertising activity and payments are subject
+        to backend verification.
+      </li>
+    </ul>
+
+    <p>
+      Our goal is to provide publishers with an advertising
+      service that respects their control over their websites
+      while maintaining clear content standards and
+      security procedures.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  <p>© 2026 ZambianAdvertisements. All rights reserved.</p>
+  <p>Publisher Integration • Privacy • Security</p>
+</footer>
+
+
+<script>
+"use strict";
+
+const menuButton = document.getElementById("menuButton");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+const closeMenu = document.getElementById("closeMenu");
+
+function openMenu() {
+  sideMenu.classList.add("active");
+  menuOverlay.classList.add("active");
+  menuButton.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function hideMenu() {
+  sideMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+  menuButton.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+menuButton.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", hideMenu);
+menuOverlay.addEventListener("click", hideMenu);
+
+// Close the menu when Escape is pressed.
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    hideMenu();
+  }
+});
+
+// Close the menu when a navigation link is selected.
+sideMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", hideMenu);
+});
+</script>
+
+</body>
+</html>
