@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ZambianAdvertisements | Publisher Payments</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 16px;
+  min-height: 100vh;
+  background: #f3f5f3;
+  color: #26352f;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.page {
+  max-width: 1050px;
+  margin: auto;
+}
+
+.hero {
+  position: relative;
+  background: #123b2e;
+  color: white;
+  padding: 38px 30px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border-bottom: 5px solid #d4ad55;
+}
+
+.brand {
+  color: #e2bd6b;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  padding-right: 50px;
+}
+
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 32px;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin: 0;
+  color: #e0e9e4;
+  font-size: 15px;
+  max-width: 750px;
+}
+
+.section {
+  background: white;
+  padding: 25px;
+  border-radius: 13px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px rgba(0,0,0,0.045);
+}
+
+h2 {
+  color: #174735;
+  font-size: 21px;
+  margin: 0 0 12px;
+}
+
+h3 {
+  color: #174735;
+  font-size: 16px;
+  margin: 20px 0 8px;
+}
+
+p {
+  color: #626f68;
+  font-size: 14px;
+  margin: 8px 0 12px;
+}
+
+ul, ol {
+  padding-left: 22px;
+  color: #626f68;
+  font-size: 14px;
+}
+
+li {
+  margin-bottom: 8px;
+}
+
+.notice {
+  background: #f2f7f3;
+  border-left: 4px solid #26744f;
+  padding: 14px 16px;
+  border-radius: 7px;
+  margin: 15px 0;
+  color: #345244;
+  font-size: 14px;
+}
+
+.warning {
+  background: #fff8e9;
+  border-left: 4px solid #d3a33f;
+  padding: 14px 16px;
+  border-radius: 7px;
+  margin: 15px 0;
+  color: #72551b;
+  font-size: 14px;
+}
+
+.danger {
+  background: #fff0ef;
+  border-left: 4px solid #cb554c;
+  padding: 14px 16px;
+  border-radius: 7px;
+  margin: 15px 0;
+  color: #8c332e;
+  font-size: 14px;
+}
+
+.rate-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.rate-card {
+  background: #f7faf7;
+  border: 1px solid #e3eae4;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.rate-label {
+  color: #65736b;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.rate-amount {
+  color: #174735;
+  font-size: 30px;
+  font-weight: bold;
+  margin: 7px 0;
+}
+
+.rate-description {
+  font-size: 13px;
+  color: #66736c;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.flow-item {
+  background: #f5f8f5;
+  padding: 17px;
+  border-radius: 10px;
+  border: 1px solid #e3eae4;
+}
+
+.flow-number {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #174735;
+  color: white;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 9px;
+}
+
+.flow-item strong {
+  display: block;
+  color: #174735;
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.flow-item span {
+  display: block;
+  color: #69766f;
+  font-size: 12px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 13px;
+}
+
+th {
+  text-align: left;
+  background: #174735;
+  color: white;
+  padding: 12px;
+}
+
+td {
+  border-bottom: 1px solid #e8ede9;
+  padding: 12px;
+  color: #58675e;
+  vertical-align: top;
+}
+
+.example {
+  background: #f7faf7;
+  border: 1px solid #e2e9e3;
+  border-radius: 10px;
+  padding: 17px;
+  margin: 15px 0;
+}
+
+.example strong {
+  color: #174735;
+}
+
+.example p {
+  margin-bottom: 0;
+}
+
+.request-section {
+  text-align: center;
+  padding: 32px 25px;
+}
+
+.request-section h2 {
+  font-size: 23px;
+}
+
+.request-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 14px 28px;
+  background: #174735;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.request-button:hover {
+  background: #226449;
+}
+
+.footer {
+  text-align: center;
+  color: #77847c;
+  font-size: 12px;
+  padding: 15px 0 25px;
+}
+
+/* Three-line menu button */
+
+.menu-button {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  width: 43px;
+  height: 43px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.menu-button span {
+  display: block;
+  width: 21px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 5px;
+  transition: 0.25s;
+}
+
+.menu-button:hover {
+  background: rgba(255,255,255,0.17);
+}
+
+/* Sliding navigation */
+
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 1998;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.menu-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(310px, 85%);
+  height: 100vh;
+  height: 100dvh;
+  background: #123b2e;
+  z-index: 1999;
+  padding: 25px 20px;
+  transform: translateX(-105%);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow-y: auto;
+}
+
+.side-menu.active {
+  transform: translateX(0);
+}
+
+.menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 22px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.17);
+}
+
+.menu-brand {
+  color: #e2bd6b;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.close-menu {
+  width: 34px;
+  height: 34px;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  border-radius: 7px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.menu-label {
+  color: #a9c2b4;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin: 18px 0 10px;
+}
+
+.menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.menu-links a {
+  color: #edf5ef;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 13px 12px;
+  border-radius: 7px;
+  transition: background 0.2s;
+}
+
+.menu-links a:hover {
+  background: rgba(255,255,255,0.12);
+}
+
+.menu-links a.current {
+  background: rgba(212,173,85,0.16);
+  color: #e9c879;
+  border-left: 3px solid #d4ad55;
+}
+
+.menu-footer {
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.17);
+  color: #a9c2b4;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding: 12px;
+  }
+
+  .hero {
+    padding: 27px 20px;
+  }
+
+  .hero h1 {
+    font-size: 25px;
+    padding-right: 15px;
+  }
+
+  .section {
+    padding: 19px;
+  }
+
+  .flow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rate-grid {
+    grid-template-columns: 1fr;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+
+  .menu-button {
+    top: 18px;
+    right: 17px;
+  }
+
+  .brand {
+    padding-right: 45px;
+  }
+}
+
+@media (max-width: 380px) {
+  .flow {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Sliding menu overlay -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Navigation menu -->
+<nav class="side-menu" id="sideMenu">
+
+  <div class="menu-header">
+    <div class="menu-brand">ZambianAdvertisements</div>
+
+    <button
+      class="close-menu"
+      id="closeMenu"
+      type="button"
+      aria-label="Close navigation menu"
+    >
+      &times;
+    </button>
+  </div>
+
+  <div class="menu-label">Integration Guide</div>
+
+  <div class="menu-links">
+
+    <a href="get-token.html">
+      How to get a token
+    </a>
+
+    <a href="get-ad.html">
+      How to render ads from frontend
+    </a>
+
+    <a href="payments.html" class="current">
+      Payments
+    </a>
+
+    <a href="security.html">
+      Security
+    </a>
+
+    <a href="contact.html">
+      Contact
+    </a>
+
+  </div>
+
+  <div class="menu-footer">
+    Technical documentation<br>
+    ZambianAdvertisements
+  </div>
+
+</nav>
+
+
+<div class="page">
+
+  <!-- HEADER -->
+  <header class="hero">
+
+    <button
+      class="menu-button"
+      id="menuButton"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+    >
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="brand">ZambianAdvertisements</div>
+
+    <h1>Publisher Payments</h1>
+
+    <p>
+      Learn how you earn from advertising activity, which actions
+      qualify for payment, how your earnings are calculated,
+      and how to request your money through mobile money.
+    </p>
+
+  </header>
+
+
+  <!-- SECTION 1 -->
+  <section class="section">
+
+    <h2>1. How publisher payments work</h2>
+
+    <p>
+      When you integrate ZambianAdvertisements into your application
+      and display advertisements, eligible user activity can
+      generate earnings for your publisher account.
+    </p>
+
+    <p>
+      Your earnings are calculated from eligible advertising clicks
+      and server-verified views. Each qualifying action has an
+      assigned payment rate, and all earnings are calculated in
+      Zambian Kwacha (ZMW).
+    </p>
+
+    <div class="flow">
+
+      <div class="flow-item">
+        <div class="flow-number">1</div>
+        <strong>Display advertisements</strong>
+        <span>
+          Integrate our SDK and display advertisements in your
+          application.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">2</div>
+        <strong>User interaction</strong>
+        <span>
+          Users click the Visit Now button or generate eligible
+          advertising views.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">3</div>
+        <strong>Server verification</strong>
+        <span>
+          Our servers verify advertising activity and determine
+          which actions qualify for payment.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">4</div>
+        <strong>Publisher earnings</strong>
+        <span>
+          Accepted earnings are credited to your publisher
+          account balance.
+        </span>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 2 -->
+  <section class="section">
+
+    <h2>2. Which user actions qualify for payment?</h2>
+
+    <p>
+      Your application earns through two main types of eligible
+      advertising activity: clicks and views.
+    </p>
+
+    <h3>Advertising clicks</h3>
+
+    <p>
+      A qualifying click occurs when a user clicks the
+      <strong>Visit Now</strong> button displayed with an
+      advertisement.
+    </p>
+
+    <p>
+      The Visit Now button allows users to proceed to the
+      advertised destination. A qualifying click is counted
+      according to the network's payment verification rules.
+    </p>
+
+    <h3>Advertising views</h3>
+
+    <p>
+      Your application can also earn from eligible advertising
+      views. Views are verified by our servers before they qualify
+      for publisher earnings.
+    </p>
+
+    <div class="warning">
+      <strong>Important:</strong>
+      Simply loading an advertisement or making an advertising
+      request does not automatically guarantee payment. The
+      activity must meet the network's eligibility and verification
+      requirements.
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 3 -->
+  <section class="section">
+
+    <h2>3. Current advertising payment rates</h2>
+
+    <p>
+      The following are the current payment rates configured
+      for eligible publisher activity.
+    </p>
+
+    <div class="rate-grid">
+
+      <div class="rate-card">
+        <div class="rate-label">
+          Eligible Visit Now click
+        </div>
+
+        <div class="rate-amount">K15.00</div>
+
+        <div class="rate-description">
+          Earn K15.00 for each eligible and accepted advertising
+          click.
+        </div>
+      </div>
+
+      <div class="rate-card">
+        <div class="rate-label">
+          Server-verified advertising view
+        </div>
+
+        <div class="rate-amount">K0.03</div>
+
+        <div class="rate-description">
+          Earn K0.03 for each eligible view verified by our servers.
+        </div>
+      </div>
+
+    </div>
+
+    <h3>How are your earnings calculated?</h3>
+
+    <p>
+      Your earnings depend on the number of eligible clicks and
+      verified views recorded for your application.
+    </p>
+
+    <div class="example">
+
+      <strong>Example calculation</strong>
+
+      <p>
+        Suppose your application records:
+      </p>
+
+      <ul>
+        <li>10 eligible clicks = K150.00</li>
+        <li>1,000 eligible views = K30.00</li>
+      </ul>
+
+      <p>
+        Your total eligible earnings would be:
+      </p>
+
+      <div class="rate-amount">K180.00</div>
+
+      <p>
+        This is an illustration, not a guarantee of earnings.
+        All activities must pass verification and daily limit
+        requirements.
+      </p>
+
+    </div>
+
+    <div class="notice">
+      These are fixed rates currently configured in the settlement
+      system. The amount credited to you depends on accepted
+      advertising activity, not simply the number of requests
+      sent by your application.
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 4 -->
+  <section class="section">
+
+    <h2>4. How revenue is transferred to publishers</h2>
+
+    <p>
+      ZambianAdvertisements uses the advertising company's
+      available account balance to fund eligible publisher
+      earnings.
+    </p>
+
+    <p>
+      When an advertising activity qualifies for payment, the
+      corresponding amount is deducted from the account belonging
+      to the company that owns the advertisement and credited
+      to your publisher account.
+    </p>
+
+    <div class="flow">
+
+      <div class="flow-item">
+        <div class="flow-number">1</div>
+        <strong>Company account</strong>
+        <span>
+          The company owns and funds the advertisement.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">2</div>
+        <strong>Eligible activity</strong>
+        <span>
+          A user generates a qualifying click or verified view.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">3</div>
+        <strong>Account deduction</strong>
+        <span>
+          The applicable amount is deducted from the advertising
+          company's available balance.
+        </span>
+      </div>
+
+      <div class="flow-item">
+        <div class="flow-number">4</div>
+        <strong>Publisher credit</strong>
+        <span>
+          The corresponding earnings are credited to your
+          publisher account.
+        </span>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>What this means for you:</strong>
+      Your eligible earnings are funded by the advertising company
+      responsible for the advertisement. The publisher payment
+      rates above determine the amount credited for each qualifying
+      action.
+    </div>
+
+    <p>
+      Your earnings are not calculated as a percentage of the
+      advertiser's total spending. They are calculated using
+      the applicable fixed click and view rates.
+    </p>
+
+  </section>
+
+
+  <!-- SECTION 5 -->
+  <section class="section">
+
+    <h2>5. Daily advertising request limits</h2>
+
+    <p>
+      Each publisher application is assigned a daily eligible
+      advertising request limit based on its proven active users.
+    </p>
+
+    <p>
+      This means your daily allowance depends on the actual
+      active audience of your application rather than simply
+      the number of registered accounts.
+    </p>
+
+    <h3>How your daily limit works</h3>
+
+    <ul>
+
+      <li>
+        We assess the proven active users of your application.
+      </li>
+
+      <li>
+        Your application receives a daily eligible advertising
+        request allowance based on that information.
+      </li>
+
+      <li>
+        Applications with different proven active user numbers
+        may receive different daily allowances.
+      </li>
+
+      <li>
+        Only qualifying activity within your assigned allowance
+        can generate payable earnings.
+      </li>
+
+    </ul>
+
+    <h3>Example of a daily request limit</h3>
+
+    <p>
+      Suppose your application has been assigned a limit of
+      500 eligible advertising requests per day.
+    </p>
+
+    <table>
+
+      <tr>
+        <th>Request range</th>
+        <th>Eligibility</th>
+      </tr>
+
+      <tr>
+        <td>Requests 1–500</td>
+        <td>
+          Can qualify for payment, subject to verification and
+          other eligibility requirements.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Request 501 onwards</td>
+        <td>
+          Not eligible for additional publisher earnings for
+          that day.
+        </td>
+      </tr>
+
+    </table>
+
+    <div class="warning">
+      The 500 requests shown above are only an example.
+      Your actual daily allowance depends on your application's
+      proven active users and the limit assigned to your account.
+    </div>
+
+    <h3>Why should you monitor your limit?</h3>
+
+    <p>
+      Understanding your daily allowance helps you know how much
+      eligible advertising activity your application can generate
+      before reaching its assigned limit.
+    </p>
+
+    <p>
+      You will also be able to monitor your limit through the
+      publisher dashboard.
+    </p>
+
+  </section>
+
+
+  <!-- SECTION 6 -->
+  <section class="section">
+
+    <h2>6. Minimum payout threshold</h2>
+
+    <p>
+      To request payment of your accumulated publisher earnings,
+      your account balance must reach the minimum payout threshold.
+    </p>
+
+    <div class="rate-grid">
+
+      <div class="rate-card">
+
+        <div class="rate-label">
+          Minimum payout balance
+        </div>
+
+        <div class="rate-amount">K100.00</div>
+
+        <div class="rate-description">
+          You must have at least K100 in eligible publisher
+          earnings before submitting a payout request.
+        </div>
+
+      </div>
+
+    </div>
+
+    <h3>How does the threshold work?</h3>
+
+    <ul>
+      <li>
+        Your eligible earnings accumulate in your publisher
+        account balance.
+      </li>
+
+      <li>
+        Once your balance reaches K100 or more, you can submit
+        a payout request.
+      </li>
+
+      <li>
+        Requests below the K100 minimum threshold are not
+        eligible for payout processing.
+      </li>
+
+      <li>
+        Your payout is processed after your request has been
+        received and the necessary checks have been completed.
+      </li>
+    </ul>
+
+    <div class="notice">
+      <strong>Example:</strong>
+      If your publisher balance is K85, you will need to earn
+      another K15 before reaching the minimum K100 payout
+      threshold.
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 7 -->
+  <section class="section">
+
+    <h2>7. Supported payment methods</h2>
+
+    <p>
+      We support mobile money payments for publishers operating
+      in Zambia.
+    </p>
+
+    <p>
+      You can receive your publisher earnings through the
+      following mobile money services:
+    </p>
+
+    <div class="rate-grid">
+
+      <div class="rate-card">
+        <div class="rate-label">Mobile Money</div>
+        <div class="rate-amount">MTN</div>
+        <div class="rate-description">
+          MTN Mobile Money.
+        </div>
+      </div>
+
+      <div class="rate-card">
+        <div class="rate-label">Mobile Money</div>
+        <div class="rate-amount">Airtel</div>
+        <div class="rate-description">
+          Airtel Money.
+        </div>
+      </div>
+
+      <div class="rate-card">
+        <div class="rate-label">Mobile Money</div>
+        <div class="rate-amount">Zamtel</div>
+        <div class="rate-description">
+          Zamtel mobile money.
+        </div>
+      </div>
+
+    </div>
+
+    <h3>How do you receive your money?</h3>
+
+    <p>
+      At the moment, publisher payments are processed manually.
+      Once your account has reached the K100 minimum threshold,
+      you can submit a payout request.
+    </p>
+
+    <p>
+      After receiving your request, we process the payment and
+      send your earnings through your selected supported mobile
+      money service.
+    </p>
+
+    <div class="warning">
+      <strong>Current withdrawal arrangement:</strong>
+      You can request a payout, but instant self-service
+      withdrawals are not yet available.
+    </div>
+
+    <h3>Automated mobile money withdrawals</h3>
+
+    <p>
+      We are currently working on an automated withdrawal system
+      that will use mobile money APIs.
+    </p>
+
+    <p>
+      Once this system is completed and introduced, publishers
+      will be able to initiate their own withdrawals through the
+      platform instead of relying entirely on manual payment
+      processing.
+    </p>
+
+  </section>
+
+
+  <!-- SECTION 8 -->
+  <section class="section">
+
+    <h2>8. How long does payment processing take?</h2>
+
+    <p>
+      Publisher payments go through several stages in our
+      settlement system. These stages are necessary to process
+      your request and verify the relevant payment information.
+    </p>
+
+    <p>
+      Once you submit an eligible payout request, our current
+      processing system can take up to <strong>2 hours</strong>
+      to complete the payment.
+    </p>
+
+    <div class="rate-grid">
+
+      <div class="rate-card">
+
+        <div class="rate-label">
+          Maximum stated processing time
+        </div>
+
+        <div class="rate-amount">2 Hours</div>
+
+        <div class="rate-description">
+          The current payment processing process can take
+          up to two hours.
+        </div>
+
+      </div>
+
+    </div>
+
+    <p>
+      We work to ensure that eligible payout requests are
+      processed through the appropriate stages before the
+      money is sent to your mobile money account.
+    </p>
+
+  </section>
+
+
+  <!-- SECTION 9 -->
+  <section class="section">
+
+    <h2>9. Your publisher earnings dashboard</h2>
+
+    <p>
+      You will have access to a publisher dashboard where you
+      can independently monitor your application's advertising
+      performance and accumulated earnings.
+    </p>
+
+    <p>
+      The dashboard is designed to give you better visibility
+      into your advertising activity without requiring you
+      to contact us every time you need to check your earnings.
+    </p>
+
+    <h3>What will you be able to monitor?</h3>
+
+    <table>
+
+      <tr>
+        <th>Dashboard information</th>
+        <th>What you can see</th>
+      </tr>
+
+      <tr>
+        <td>Advertising clicks</td>
+        <td>
+          The number of eligible Visit Now clicks recorded
+          for your application.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Advertising views</td>
+        <td>
+          The number of eligible views verified by our servers.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Daily activity</td>
+        <td>
+          Your application's advertising activity recorded
+          for each day.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Daily earnings</td>
+        <td>
+          How much your application has earned from eligible
+          advertising activity.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Publisher balance</td>
+        <td>
+          Your accumulated eligible publisher earnings.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Daily request limit</td>
+        <td>
+          Your assigned daily allowance and whether your
+          application has reached its limit.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Payout threshold</td>
+        <td>
+          Whether your earnings have reached the minimum
+          K100 payout requirement.
+        </td>
+      </tr>
+
+      <tr>
+        <td>Payment records</td>
+        <td>
+          Your processed publisher payments.
+        </td>
+      </tr>
+
+    </table>
+
+    <h3>Are earnings displayed in real time?</h3>
+
+    <p>
+      No. Your earnings will not be displayed in real time.
+      Advertising activity must first pass through our backend
+      verification and settlement processes before the
+      corresponding earnings are reflected in your dashboard.
+    </p>
+
+    <h3>Can you withdraw directly from the dashboard?</h3>
+
+    <p>
+      Currently, the dashboard is intended to allow you to
+      monitor your earnings and submit a payout request once
+      you reach the minimum threshold.
+    </p>
+
+    <p>
+      Direct self-service withdrawals are not yet available.
+      We are working on integrating mobile money APIs to
+      introduce this functionality in the future.
+    </p>
+
+    <div class="notice">
+      <strong>Your benefit:</strong>
+      You will be able to see how much your application has
+      earned, monitor your advertising activity, check your
+      daily request allowance and know when you have reached
+      the minimum payout threshold.
+    </div>
+
+  </section>
+
+
+  <!-- SECTION 10 -->
+  <section class="section">
+
+    <h2>10. Important information for integration teams</h2>
+
+    <p>
+      To ensure that your application is properly integrated
+      and eligible advertising activity is recorded correctly,
+      please observe the following requirements:
+    </p>
+
+    <ul>
+
+      <li>
+        Use the official ZambianAdvertisements SDK when
+        displaying advertisements.
+      </li>
+
+      <li>
+        Request a valid authorization token through your
+        backend before initializing the SDK.
+      </li>
+
+      <li>
+        Ensure that advertisements are displayed correctly
+        and that the Visit Now button functions as intended.
+      </li>
+
+      <li>
+        Do not create artificial advertising activity or
+        manipulate clicks, views or request counts.
+      </li>
+
+      <li>
+        Make sure your application operates within its
+        assigned daily request allowance.
+      </li>
+
+      <li>
+        Do not assume that every advertising request will
+        qualify for publisher earnings.
+      </li>
+
+      <li>
+        Use your publisher dashboard to monitor advertising
+        performance and accumulated earnings.
+      </li>
+
+    </ul>
+
+    <div class="danger">
+      <strong>Payment eligibility:</strong>
+      Only advertising activity accepted by our verification,
+      eligibility and settlement processes will qualify for
+      publisher earnings. Activity exceeding your assigned
+      daily request limit will not generate additional payable
+      earnings.
+    </div>
+
+  </section>
+
+
+  <!-- FINAL REQUEST SECTION -->
+  <section class="section request-section">
+
+    <h2>Ready to integrate?</h2>
+
+    <p>
+      Now that you understand our publisher payment rates,
+      qualifying advertising actions, daily request limits
+      and mobile money payout arrangements, you can proceed
+      with an integration request.
+    </p>
+
+    <p>
+      Submit your application details so that your publisher
+      integration can be reviewed.
+    </p>
+
+    <a href="request.html" class="request-button">
+      Request Integration
+    </a>
+
+  </section>
+
+
+  <footer class="footer">
+    ZambianAdvertisements · Publisher Payments Documentation
+  </footer>
+
+</div>
+
+
+<script>
+"use strict";
+
+const menuButton = document.getElementById("menuButton");
+const sideMenu = document.getElementById("sideMenu");
+const menuOverlay = document.getElementById("menuOverlay");
+const closeMenu = document.getElementById("closeMenu");
+
+function openMenu() {
+  sideMenu.classList.add("active");
+  menuOverlay.classList.add("active");
+  menuButton.setAttribute("aria-expanded", "true");
+  document.body.style.overflow = "hidden";
+}
+
+function hideMenu() {
+  sideMenu.classList.remove("active");
+  menuOverlay.classList.remove("active");
+  menuButton.setAttribute("aria-expanded", "false");
+  document.body.style.overflow = "";
+}
+
+menuButton.addEventListener("click", openMenu);
+closeMenu.addEventListener("click", hideMenu);
+menuOverlay.addEventListener("click", hideMenu);
+
+// Close the menu when Escape is pressed.
+document.addEventListener("keydown", function(event) {
+  if (event.key === "Escape") {
+    hideMenu();
+  }
+});
+
+// Close the menu when a navigation link is selected.
+sideMenu.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", hideMenu);
+});
+</script>
+
+</body>
+</html>
